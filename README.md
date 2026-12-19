@@ -78,9 +78,20 @@ Vite уже настроен (`host: true`), просто открой `http://<
 
 ## Деплой (кратко)
 
-- **Бэкенд:** Render → Web Service, Root `server`, Build `npm install`, Start `npm start`.
-- **Фронтенд:** Vercel → Root `client`, Framework Vite, env `VITE_API_URL=https://<backend>.onrender.com`.
-- На хостингах HTTPS автоматически — крипто-функции браузера работают штатно.
+Сайт и API — **один сервис**: Express после сборки раздаёт `client/dist` как статику,
+отдельный хостинг для фронтенда не нужен.
+
+1. **Render → New → Blueprint** → выбрать этот репозиторий → **Apply**.
+2. Render сам всё сделает по `render.yaml`: соберёт клиент, запустит сервер,
+   выдаст адрес `https://hockey-arena.onrender.com`.
+3. Проверка: `/api/health` → `{"ok":true}`, корень — сам сайт.
+
+Автодеплой включён: `git push` → Render пересобирает сам. HTTPS у Render
+автоматически — крипто-функции браузера работают штатно.
+
+Альтернатива вручную: Web Service → Root `.` → Build
+`npm --prefix server install && npm --prefix client install && npm --prefix client run build` →
+Start `npm --prefix server start`.
 
 ## Важно
 

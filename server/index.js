@@ -1,8 +1,11 @@
 // server/index.js — учебный Express-бэкенд «Hockey Arena»
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import 'dotenv/config';
 
 const app = express();
@@ -227,6 +230,21 @@ app.post('/api/bets', (req, res) => {
 
 app.get('/api/bets', (req, res) => res.json(bets));
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+// ---- раздача собранного фронтенда (для деплоя одним сервисом) ----
+// Если client/dist собран — отдаём его и делаем SPA-fallback:
+// любой GET не из /api получает index.html (роутинг на клиенте).
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDist = path.join(__dirname, '..', 'client', 'dist');
+if (existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      return res.sendFile(path.join(clientDist, 'index.html'));
+    }
+    next();
+  });
+}
 
 const PORT = process.env.PORT ?? 3001;
 app.listen(PORT, () => console.log('API на http://localhost:' + PORT));

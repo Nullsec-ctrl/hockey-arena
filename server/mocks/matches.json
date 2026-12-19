@@ -1,0 +1,37 @@
+[
+  {
+    "id": 2026020569,
+    "startTimeUtc": "2026-12-19T20:30:00Z",
+    "state": "FUT",
+    "home": { "id": 22, "abbrev": "EDM", "name": "Edmonton Oilers", "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg", "score": null },
+    "away": { "id": 68, "abbrev": "UTA", "name": "Utah Mammoth", "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg", "score": null },
+    "venue": "Rogers Place",
+    "period": null,
+    "odds": {
+      "home": "1.72", "draw": "4.09", "away": "2.60",
+      "prob": { "home": 0.547, "draw": 0.23, "away": 0.223 },
+      "margin": 0.06, "model": "mock"
+    },
+    "source": "mock"
+  },
+  {
+    "id": 2026020567,
+    "startTimeUtc": "2026-12-19T17:00:00Z",
+    "state": "FINAL",
+    "home": { "id": 1, "abbrev": "NJD", "name": "New Jersey Devils", "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg", "score": 5 },
+    "away": { "id": 6, "abbrev": "BOS", "name": "Boston Bruins", "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg", "score": 2 },
+    "venue": "Prudential Center",
+    "period": 3,
+    "source": "mock"
+  },
+  {
+    "id": 2026020570,
+    "startTimeUtc": "2026-12-20T00:00:00Z",
+    "state": "LIVE",
+    "home": { "id": 10, "abbrev": "TOR", "name": "Toronto Maple Leafs", "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg", "score": 2 },
+    "away": { "id": 14, "abbrev": "TBL", "name": "Tampa Bay Lightning", "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg", "score": 1 },
+    "venue": "Scotiabank Arena",
+    "period": 1,
+    "source": "mock"
+  }
+]

@@ -670,7 +670,7 @@ body {
   border-radius: 12px;
   color: var(--text);
   padding: 12px 14px;
-  font-size: 15px;
+  font-size: 16px;   /* 16px: iOS Safari не зумит страницу при фокусе */
   outline: none;
   transition: all 0.15s;
 }
@@ -734,6 +734,8 @@ body {
   .wallet-balance { font-size: 13px; }
   .brand-name { font-size: 15px; letter-spacing: 1px; }
   .date-current { font-size: 13px; }
+  .date-nav { flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .date-current { flex-basis: 100%; order: -1; text-align: center; }
 }
 
 /* ---------- совершенство: пароли, топ-3, анимации ---------- */

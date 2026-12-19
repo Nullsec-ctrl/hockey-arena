@@ -1,0 +1,12 @@
+{
+  "name": "hockey-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hockey Arena — учебный демо-проект (React + Express), ставки только виртуальные",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm --prefix server install && npm --prefix client install"
+  }
+}

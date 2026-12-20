@@ -5,6 +5,6 @@ services:
     name: hockey-arena
     runtime: node
     plan: free
-    buildCommand: npm --prefix server install && npm --prefix client install && npm --prefix client run build
+    buildCommand: npm --prefix server install && npm --prefix client install --include=dev && npm --prefix client run build
     startCommand: npm --prefix server start
     autoDeploy: true

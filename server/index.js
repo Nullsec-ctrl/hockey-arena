@@ -244,6 +244,9 @@ if (existsSync(clientDist)) {
     }
     next();
   });
+} else {
+  // Фронтенд не собран — вместо пустого 404 подсказываем, что делать
+  app.get('/', (req, res) => res.send('Frontend not built. Run: npm --prefix client run build'));
 }
 
 const PORT = process.env.PORT ?? 3001;
